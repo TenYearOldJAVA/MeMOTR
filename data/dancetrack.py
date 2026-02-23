@@ -44,7 +44,10 @@ class DanceTrack(MOTDataset):
         self.idx_vid = dict()
 
         for vid in os.listdir(self.split_dir):
-            gt_path = os.path.join(self.split_dir, vid, "gt", "gt.txt")
+            vid_path = os.path.join(self.split_dir, vid)
+            if not os.path.isdir(vid_path):
+                continue
+            gt_path = os.path.join(vid_path, "gt", "gt.txt")
             for line in open(gt_path):
                 # gt per line: <frame>, <id>, <bb_left>, <bb_top>, <bb_width>, <bb_height>, 1, 1, 1
                 # https://github.com/DanceTrack/DanceTrack
