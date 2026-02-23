@@ -36,7 +36,7 @@ def train(config: dict):
     model = build_model(config=config)
 
     # Load Pretrained Model
-    if config["PRETRAINED_MODEL"] is not None:
+    if config["PRETRAINED_MODEL"] and str(config["PRETRAINED_MODEL"]).strip():
         model = load_pretrained_model(model, config["PRETRAINED_MODEL"], show_details=False)
 
     # Data process

@@ -30,7 +30,10 @@ def save_checkpoint(model: nn.Module, path: str, states: dict = None,
 
 def load_checkpoint(model: nn.Module, path: str, states: dict = None,
                     optimizer: optim = None, scheduler: optim.lr_scheduler = None):
-    load_state = torch.load(path, map_location="cpu")
+    try:
+        load_state = torch.load(path, map_location="cpu", weights_only=False)
+    except TypeError:
+        load_state = torch.load(path, map_location="cpu")
 
     if is_main_process():
         model.load_state_dict(load_state["model"])
@@ -88,7 +91,17 @@ def pos_to_pos_embed(pos, num_pos_feats: int = 64, temperature: int = 10000, sca
 def load_pretrained_model(model: nn.Module, pretrained_path: str, show_details: bool = False):
     if not is_main_process():
         return model
-    pretrained_checkpoint = torch.load(pretrained_path, map_location=lambda storage, loc: storage)
+    try:
+        pretrained_checkpoint = torch.load(
+            pretrained_path,
+            map_location=lambda storage, loc: storage,
+            weights_only=False,
+        )
+    except TypeError:
+        pretrained_checkpoint = torch.load(
+            pretrained_path,
+            map_location=lambda storage, loc: storage,
+        )
     pretrained_state_dict = pretrained_checkpoint["model"]
     model_state_dict = model.state_dict()
 
