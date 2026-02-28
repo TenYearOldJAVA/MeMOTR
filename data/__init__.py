@@ -35,6 +35,8 @@ def build_dataset(config: dict, split: str) -> MOTDataset:
         return build_mot17(config=config, split=split)
     elif config["DATASET"] == "BDD100K":
         return build_bbd100k(config=config, split=split)
+    elif config["DATASET"] == "B0036_2":
+        return build_dancetrack(config=config, split=split)
     else:
         raise ValueError(f"Dataset {config['DATASET']} is not supported!")
 

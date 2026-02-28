@@ -23,7 +23,7 @@ class DanceTrack(MOTDataset):
         self.config = config
         self.transform = transform
         self.dataset_name = config["DATASET"]
-        assert split == "train" or split == "test", f"Split {split} is not supported!"
+        assert split in ("train", "test", "val"), f"Split {split} is not supported!"
         self.split_dir = os.path.join(config["DATA_ROOT"], self.dataset_name, split)
         assert os.path.exists(self.split_dir), f"Dir {self.split_dir} is not exist."
 
@@ -117,7 +117,7 @@ class DanceTrack(MOTDataset):
         img_path = os.path.join(
             self.split_dir,
             vid, "img1",
-            f"{idx:08d}.jpg" if self.dataset_name == "DanceTrack" else f"{idx:06d}.jpg")
+            f"{idx:08d}.jpg" if self.dataset_name in ("DanceTrack", "B0036_2") else f"{idx:06d}.jpg")
         img = Image.open(img_path)
         info = {}
         ids_offset = self.vid_idx[vid] * 100000
